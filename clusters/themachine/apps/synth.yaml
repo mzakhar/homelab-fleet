@@ -26,12 +26,12 @@ spec:
   # The app repo's deployment.yaml references the floating :main tag. Pin the
   # digest here, the same way clean-mail is pinned, so a rebuild of :main never
   # rolls the cluster on its own — a deploy is a change to this file.
-  # 5a4ed68 = FM-1 phase 3 (46a797f): record FM-1 to audio track; one worklet device max,
-  # LAN-safe ids, re-prewarm on open. Includes e0a1b74 FM-1 phase 2, bebdd95 phase 1,
-  # 78505d9 phase 0, 7e6481f pads phase 5, 9a74494 phase 4, 9dfc58d phase 3, 23ee9d8 retro UI.
+  # a55e1c6 = Arrange MIDI recording (● records every input), FM-1 always on Workers
+  # (fixes silent FM-1 on existing tracks). Includes 5a4ed68 FM-1 phase 3, e0a1b74 phase 2,
+  # bebdd95 phase 1, 78505d9 phase 0, 7e6481f pads phase 5, 9a74494 phase 4, 23ee9d8 retro UI.
   # Renderer only; the discovery image is unchanged.
   images:
     - name: ghcr.io/mzakhar/audio-tools
-      digest: sha256:9635f947fbbece384f92a761bf94faf29e03d36ac3c2c65b0fe8d0bc1f559840
+      digest: sha256:564fb4e87591559f00124c459940aeec2965c68ace1e09b30053cd94501427d8
     - name: ghcr.io/mzakhar/audio-tools-discovery
       digest: sha256:6e246934416b3ecab83e63bf3268a206b4b8bb8f95e301564c31ff0ac8427205
