@@ -37,7 +37,7 @@ spec:
       serviceAccountName: clean-mail-backend
       containers:
         - name: backend
-          image: ghcr.io/mzakhar/clean-mail-backend@sha256:09f6c495ab4e58bed498f508922e733a1e12336a75871795f514ba3d3ec1db65
+          image: ghcr.io/mzakhar/clean-mail-backend@sha256:7278f0fdfee35840df3684833f6fce0ab488202980de10830fca6051943e44a5
           imagePullPolicy: Always
           ports:
             - containerPort: 8000

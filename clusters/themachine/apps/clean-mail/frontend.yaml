@@ -17,7 +17,7 @@ spec:
         - name: clean-mail-ghcr-pull
       containers:
         - name: frontend
-          image: ghcr.io/mzakhar/clean-mail-frontend@sha256:cd651bfba2cd5c73da022171650aebf8f6534d0881a5ccc6024c9603cafee757
+          image: ghcr.io/mzakhar/clean-mail-frontend@sha256:d5233657730201d27a47d18ca25ba3fcb2afc0709d0a98f3d8f02db6f3fc93b8
           imagePullPolicy: Always
           ports:
             - containerPort: 80
