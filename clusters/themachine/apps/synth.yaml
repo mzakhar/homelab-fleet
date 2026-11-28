@@ -26,10 +26,10 @@ spec:
   # The app repo's deployment.yaml references the floating :main tag. Pin the
   # digest here, the same way clean-mail is pinned, so a rebuild of :main never
   # rolls the cluster on its own — a deploy is a change to this file.
-  # db24549 = FM-1 phase 4 project device state persistence and portability.
-  # Renderer only; the discovery image is unchanged.
+  # 5ffe8cb = FM-1 phase 7 catalog firmware downloads.
+  # Renderer and discovery service updated together.
   images:
     - name: ghcr.io/mzakhar/audio-tools
-      digest: sha256:c9a7536691a55ca28cc8b9df2d039c4a4ee70da26ceadd968768b45d8f926032
+      digest: sha256:a4c32dd2e8c696a906f1ec98000cd8922101c31b9a83dda850821002c3f7a35f
     - name: ghcr.io/mzakhar/audio-tools-discovery
-      digest: sha256:6e246934416b3ecab83e63bf3268a206b4b8bb8f95e301564c31ff0ac8427205
+      digest: sha256:5b292f524e402352ddb4aa4dd1411797ed17c64b5c359fef36f508a06122351e
