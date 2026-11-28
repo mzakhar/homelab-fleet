@@ -26,12 +26,12 @@ spec:
   # The app repo's deployment.yaml references the floating :main tag. Pin the
   # digest here, the same way clean-mail is pinned, so a rebuild of :main never
   # rolls the cluster on its own — a deploy is a change to this file.
-  # e0a1b74 = FM-1 phase 2: emulator on tracks (worklet/worker hosts, device dialog).
-  # Includes bebdd95 FM-1 phase 1 library + CSP wasm-unsafe-eval, 78505d9 phase 0 docs,
-  # 7e6481f pads phase 5, 9a74494 phase 4, 9dfc58d phase 3, 7242302 phase 2, 23ee9d8 retro UI.
+  # 5a4ed68 = FM-1 phase 3 (46a797f): record FM-1 to audio track; one worklet device max,
+  # LAN-safe ids, re-prewarm on open. Includes e0a1b74 FM-1 phase 2, bebdd95 phase 1,
+  # 78505d9 phase 0, 7e6481f pads phase 5, 9a74494 phase 4, 9dfc58d phase 3, 23ee9d8 retro UI.
   # Renderer only; the discovery image is unchanged.
   images:
     - name: ghcr.io/mzakhar/audio-tools
-      digest: sha256:2c1eb80c31ae0b20c99a598bfa5b17fc6ecd09dcec572723092d8630a2965ef0
+      digest: sha256:9635f947fbbece384f92a761bf94faf29e03d36ac3c2c65b0fe8d0bc1f559840
     - name: ghcr.io/mzakhar/audio-tools-discovery
       digest: sha256:6e246934416b3ecab83e63bf3268a206b4b8bb8f95e301564c31ff0ac8427205
