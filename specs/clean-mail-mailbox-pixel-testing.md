@@ -10,9 +10,9 @@ No session/grant rotation, mail deletion, or checkpoint reset.
 
 Production OAuth project number 310079203371 differs from Android project
 android-cleanmail (298821923080). Prior same-project assumption does not apply.
-Actual production project quota has not been retrieved; gcloud is unavailable.
-300 units/minute is a conservative testing budget, not a claim about configured
-Google quotas. Background allowance is 240 units/minute; initial hydration is slow.
+Production project quota verified in Cloud Console 2026-11-28 (project
+mailbot-492111): Gmail API units/minute Unlimited, per user Unlimited (previously
+1,200,000 and 15,000). 300 units/minute stays as a deliberate self-imposed pacing cap. Background allowance is 240 units/minute; initial hydration is slow.
 
 Before enablement: schema 0015; 3676 legacy email rows, zero account-owned rows,
 four mobile sessions, two active grants, zero mailbox checkpoints.
