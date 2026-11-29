@@ -26,10 +26,11 @@ spec:
   # The app repo's deployment.yaml references the floating :main tag. Pin the
   # digest here, the same way clean-mail is pinned, so a rebuild of :main never
   # rolls the cluster on its own — a deploy is a change to this file.
-  # 5ffe8cb = FM-1 phase 7 catalog firmware downloads.
-  # Renderer and discovery service updated together.
+  # ffd7a2e = pads: own kit track + per-pad instruments, multi-MIDI input,
+  # generic Sequencer (909 view retired, schema v8), samples saved with project,
+  # pads loop record/quantize/erase. Discovery image unchanged.
   images:
     - name: ghcr.io/mzakhar/audio-tools
-      digest: sha256:a4c32dd2e8c696a906f1ec98000cd8922101c31b9a83dda850821002c3f7a35f
+      digest: sha256:fdc4835dbe40f8428de965faedd9524c05a69c013e334f3586911909119640a6
     - name: ghcr.io/mzakhar/audio-tools-discovery
       digest: sha256:5b292f524e402352ddb4aa4dd1411797ed17c64b5c359fef36f508a06122351e
