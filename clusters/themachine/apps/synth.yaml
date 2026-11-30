@@ -26,11 +26,10 @@ spec:
   # The app repo's deployment.yaml references the floating :main tag. Pin the
   # digest here, the same way clean-mail is pinned, so a rebuild of :main never
   # rolls the cluster on its own — a deploy is a change to this file.
-  # 12ff026 = pads kit management (kit dialog, pan, gate, choke groups, KEYS),
-  # patterns per track with queued switching, TO ARRANGE song building.
-  # Discovery image unchanged.
+  # 7a63b21 = FM-1 Worker buffer grows after dropouts; honest overload status
+  # (on top of pads kit management, patterns and song). Discovery image unchanged.
   images:
     - name: ghcr.io/mzakhar/audio-tools
-      digest: sha256:3f2be61ff7f6af4983565a533e09a39f0be7b8325fe1d38c97def64590752582
+      digest: sha256:1f4c326cbfec0f2889092a495724eb3a880b2dc6defbe220d1ccae23d23624e3
     - name: ghcr.io/mzakhar/audio-tools-discovery
       digest: sha256:5b292f524e402352ddb4aa4dd1411797ed17c64b5c359fef36f508a06122351e
