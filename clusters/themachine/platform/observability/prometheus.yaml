@@ -408,6 +408,28 @@ data:
             annotations:
               summary: "Clean Mail Gmail cursor falling behind"
               description: "Clean Mail Gmail sync cursor age exceeded 2500s; mail ingestion is lagging."
+
+          - alert: CleanMailBackendHigh5xxRate
+            expr: |
+              sum(rate(http_server_request_duration_seconds_count{service_name="clean-mail-backend",http_response_status_code=~"5.."}[10m]))
+                /
+              sum(rate(http_server_request_duration_seconds_count{service_name="clean-mail-backend"}[10m]))
+                > 0.05
+            for: 10m
+            labels:
+              severity: warning
+            annotations:
+              summary: "Clean Mail backend 5xx rate above 5%"
+              description: "clean-mail-backend served more than 5% HTTP 5xx responses over the last 10 minutes."
+
+          - alert: CleanMailPubSubSubscriberDown
+            expr: cleanmail_pubsub_subscriber_up_ratio < 1
+            for: 10m
+            labels:
+              severity: warning
+            annotations:
+              summary: "Clean Mail Pub/Sub subscriber down"
+              description: "Clean Mail Gmail Pub/Sub pull subscriber has been down (cleanmail_pubsub_subscriber_up_ratio < 1) for 10 minutes; real-time mail ingestion is degraded to scheduled reconciliation."
 ---
 apiVersion: v1
 kind: ServiceAccount

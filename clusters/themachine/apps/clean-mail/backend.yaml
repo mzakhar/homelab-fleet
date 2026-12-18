@@ -35,10 +35,27 @@ spec:
       imagePullSecrets:
         - name: clean-mail-ghcr-pull
       serviceAccountName: clean-mail-backend
+      automountServiceAccountToken: false
+      # Staged hardening: do not set runAsNonRoot: true until the pinned
+      # backend image runs as a non-root user and /data/app.db on the
+      # clean-mail-data PVC is migrated off root:root ownership; enabling it
+      # earlier would crash-loop production on Flux reconcile.
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: backend
           image: ghcr.io/mzakhar/clean-mail-backend@sha256:b19b513e93cef558b10fe6526f3414e1eed9b4c26e10da0996b49d44543143a5
           imagePullPolicy: Always
+          securityContext:
+            allowPrivilegeEscalation: false
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+            limits:
+              cpu: 1000m
+              memory: 1Gi
           ports:
             - containerPort: 8000
           envFrom:
