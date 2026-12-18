@@ -45,7 +45,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: backend
-          image: ghcr.io/mzakhar/clean-mail-backend@sha256:b19b513e93cef558b10fe6526f3414e1eed9b4c26e10da0996b49d44543143a5
+          image: ghcr.io/mzakhar/clean-mail-backend@sha256:9da0fb68052726108680bd2f9c086c0f1309ac14bd49150c2eaef4dedeeda647
           imagePullPolicy: Always
           securityContext:
             allowPrivilegeEscalation: false

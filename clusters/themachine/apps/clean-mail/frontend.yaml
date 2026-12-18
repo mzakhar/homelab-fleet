@@ -24,7 +24,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: frontend
-          image: ghcr.io/mzakhar/clean-mail-frontend@sha256:3c4a7528123a07c05d143d68f0da691ceb66c967c19c4fa6b86fb5e169408fcf
+          image: ghcr.io/mzakhar/clean-mail-frontend@sha256:137507bc0a180c4a1283ac349ad1a5128e6787e1aac5f26d09e9f764e8aaceb3
           imagePullPolicy: Always
           securityContext:
             allowPrivilegeEscalation: false
