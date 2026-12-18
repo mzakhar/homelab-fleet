@@ -15,10 +15,26 @@ spec:
     spec:
       imagePullSecrets:
         - name: clean-mail-ghcr-pull
+      automountServiceAccountToken: false
+      # Staged hardening: do not set runAsNonRoot: true until the pinned
+      # frontend image switches off root nginx (port 80) to a non-root image;
+      # enabling it earlier would crash-loop production on Flux reconcile.
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: frontend
           image: ghcr.io/mzakhar/clean-mail-frontend@sha256:3c4a7528123a07c05d143d68f0da691ceb66c967c19c4fa6b86fb5e169408fcf
           imagePullPolicy: Always
+          securityContext:
+            allowPrivilegeEscalation: false
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
           ports:
             - containerPort: 80
           readinessProbe:
