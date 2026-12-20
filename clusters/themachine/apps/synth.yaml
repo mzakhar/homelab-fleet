@@ -26,10 +26,10 @@ spec:
   # The app repo's deployment.yaml references the floating :main tag. Pin the
   # digest here, the same way clean-mail is pinned, so a rebuild of :main never
   # rolls the cluster on its own — a deploy is a change to this file.
-  # ecb30d7 = UI polish (plugin knob panel, mixer strips, dialogs, rack/pads,
-  # and Windows VST3 editor window centering/title). Discovery image unchanged.
+  # cafd934 = map SMC-PAD hits (and LED colours) to the active on-screen pad bank
+  # instead of jumping Synth to the hardware's internal bank (#81). Discovery image unchanged.
   images:
     - name: ghcr.io/mzakhar/audio-tools
-      digest: sha256:5a9bf254466b91115cdf6b4517b12f272a50e664a38cb4740b1a083938ef4ff8
+      digest: sha256:992f9c7799f700962b0b5daae001067d51cd89d77a71a277c7cb465bcc31dc11
     - name: ghcr.io/mzakhar/audio-tools-discovery
       digest: sha256:5b292f524e402352ddb4aa4dd1411797ed17c64b5c359fef36f508a06122351e
